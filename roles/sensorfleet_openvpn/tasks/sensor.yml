@@ -106,7 +106,8 @@
 
 - name: Install OpenVPN CCD file for sensor
   ansible.builtin.template:
-    src: openvpn-ccd.j2
+    # Use legacy template for older Ansible versions
+    src: "{{ 'openvpn-ccd-legacy.j2' if ansible_version.full is version('2.11', '<') else 'openvpn-ccd.j2' }}"
     dest: "/etc/openvpn/server/ccd/{{ inventory_hostname_short }}"
     owner: root
     group: openvpn

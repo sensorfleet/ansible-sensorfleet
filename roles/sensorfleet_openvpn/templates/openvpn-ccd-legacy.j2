@@ -1,0 +1,4 @@
+ifconfig-push {{ sensorfleet_openvpn_internal_ip }} 169.254.255.255
+{% for route in sensorfleet_openvpn_push_routes_v4 %}
+push "route {{ route | ipaddr('network') }} {{ route | ipaddr('netmask') }}"
+{% endfor %}
